@@ -15,6 +15,20 @@
   margin-block-start: clamp(24px, 5vw, 72px);
 }
 
+.lar-institutional-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--card);
+}
+
+.lar-institutional-video:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+
 .lar-banner-campanha,
 .lar-banner-servico {
   margin-block-end: clamp(32px, 5vw, 72px);
