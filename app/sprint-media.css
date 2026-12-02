@@ -102,7 +102,8 @@
 .institutional-player-error { grid-column: 1 / -1; font-size: .875rem; }
 .institutional-player-error a { text-decoration: underline; }
 
-.institutional-player:fullscreen {
+.institutional-player:fullscreen,
+.institutional-player.is-expanded {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   width: 100%;
@@ -112,7 +113,15 @@
   border-radius: 0;
 }
 
-.institutional-player:fullscreen .lar-institutional-video {
+.institutional-player.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  height: 100dvh;
+}
+
+.institutional-player:fullscreen .lar-institutional-video,
+.institutional-player.is-expanded .lar-institutional-video {
   height: 100%;
   background: var(--deep);
 }

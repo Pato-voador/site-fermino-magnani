@@ -20,6 +20,7 @@ export default function InstitutionalVideo() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -36,6 +37,20 @@ export default function InstitutionalVideo() {
     document.addEventListener("fullscreenchange", syncFullscreen);
     return () => document.removeEventListener("fullscreenchange", syncFullscreen);
   }, []);
+
+  useEffect(() => {
+    if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExpanded(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [expanded]);
 
   async function togglePlayback() {
     const video = videoRef.current;
@@ -58,24 +73,30 @@ export default function InstitutionalVideo() {
     const player = playerRef.current;
     const video = videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
     if (!player || !video) return;
+    if (expanded) {
+      setExpanded(false);
+      return;
+    }
     try {
       if (document.fullscreenElement === player) await document.exitFullscreen();
       else if (document.fullscreenEnabled && player.requestFullscreen) await player.requestFullscreen();
       else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-      else setError("A tela cheia está indisponível neste navegador.");
+      else setExpanded(true);
     } catch {
-      setError("Não foi possível abrir em tela cheia.");
+      if (!document.fullscreenElement) setExpanded(true);
     }
   }
 
   const PlayIcon = playing ? Pause : Play;
   const silent = muted || volume === 0;
   const SoundIcon = silent ? VolumeX : Volume2;
-  const FullscreenIcon = fullscreen ? Minimize : Maximize;
+  const enlarged = fullscreen || expanded;
+  const FullscreenIcon = enlarged ? Minimize : Maximize;
+  const fullscreenLabel = enlarged ? "Sair da tela cheia" : "Abrir vídeo em tela cheia";
   const playbackLabel = playing ? "Pausar vídeo" : "Reproduzir vídeo";
 
   return (
-    <div ref={playerRef} className="wrap lar-banner lar-banner-institucional institutional-player">
+    <div ref={playerRef} className={`wrap lar-banner lar-banner-institucional institutional-player${expanded ? " is-expanded" : ""}`}>
       <div className="institutional-player-screen">
         <video
           ref={videoRef}
@@ -155,7 +176,7 @@ export default function InstitutionalVideo() {
               }}
             />
           </div>
-          <button className="institutional-player-button" type="button" aria-label={fullscreen ? "Sair da tela cheia" : "Abrir vídeo em tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Abrir vídeo em tela cheia"} onClick={toggleFullscreen}>
+          <button className="institutional-player-button" type="button" aria-label={fullscreenLabel} title={fullscreenLabel} onClick={toggleFullscreen}>
             <FullscreenIcon size={19} aria-hidden="true" />
           </button>
           {error && <p className="institutional-player-error" role="status">{error} <a href={videoUrl}>Abrir vídeo</a></p>}
