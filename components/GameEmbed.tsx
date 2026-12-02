@@ -62,7 +62,7 @@ export default function GameEmbed() {
         <span>Hora do Lanche!</span>
         <button ref={closeButton} type="button" onClick={closeFullscreen}><Minimize2 size={16} aria-hidden="true" />Sair da tela cheia</button>
       </div>}
-      <iframe src="/jogos/hora-do-lanche/index.html?v=8-site-2" title="Jogo Hora do Lanche!" allow="fullscreen" allowFullScreen />
+      <iframe src="/jogos/hora-do-lanche/index.html?v=9-difficulty" title="Jogo Hora do Lanche!" allow="fullscreen" allowFullScreen />
     </div>
   </>;
 }

@@ -643,7 +643,15 @@ input,textarea,input *,textarea *{-webkit-user-select:text;user-select:text;-web
       for (let n = 0; n < 3; n++) this.enqueue();
     }
     get level() { return Math.min(6, Math.floor(this.score / 300)); }
-    get patienceLimit() { return Math.max(21, 48 - this.level * 4); }
+    get patienceLimit() { return Math.max(14, 36 - Math.floor(this.score / 50)); }
+    tightenPatience() {
+      const limit = this.patienceLimit;
+      for (const child of this.queue) {
+        if (child.maxPatience <= limit) continue;
+        child.patience *= limit / child.maxPatience;
+        child.maxPatience = limit;
+      }
+    }
     enqueue() {
       const id = this.nextId++;
       let order;
@@ -692,6 +700,7 @@ input,textarea,input *,textarea *{-webkit-user-select:text;user-select:text;-web
       if (correct) {
         const bonus = Math.round(50 * child.patience / child.maxPatience);
         this.score += 100 + bonus; this.served++; this.combo++;
+        this.tightenPatience();
         this.emit('correct', { id: child.id, points: 100 + bonus, avatar: child.avatar });
       } else {
         this.errors++; this.combo = 0;
