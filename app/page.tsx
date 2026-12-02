@@ -11,6 +11,7 @@ import SiteMotion from "@/components/SiteMotion";
 import LarHeroBackground from "@/components/LarHeroBackground";
 import EventCarousel from "@/components/EventCarousel";
 import LarBanner from "@/components/LarBanner";
+import InstitutionalVideo from "@/components/InstitutionalVideo";
 import LarPodcast from "@/components/LarPodcast";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { lar } from "@/lib/lar";
@@ -84,20 +85,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="wrap lar-banner lar-banner-institucional">
-        <video
-          className="lar-institutional-video"
-          aria-label="Conheça o Lar da Criança Fermino Magnani"
-          width={1280}
-          height={720}
-          controls
-          playsInline
-          preload="metadata"
-        >
-          <source src="/videos/conheca-o-lar.mp4" type="video/mp4" />
-          <a href="/videos/conheca-o-lar.mp4">Abrir o vídeo institucional</a>
-        </video>
-      </div>
+      <InstitutionalVideo />
 
       <section className="section wrap history-section" id="sobre" aria-labelledby="sobre-title">
         <div className="section-heading"><div><p className="eyebrow">Nossa história</p><h2 id="sobre-title">Uma vida de cuidado.</h2></div><p>Parte da história de Santa Cruz do Rio Pardo e das famílias que vivem aqui.</p></div>
