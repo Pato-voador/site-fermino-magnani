@@ -11,9 +11,6 @@ export const metadata: Metadata = {
   title: "Lar da Criança Fermino Magnani | Cuidado, educação e parceria",
   description: "Conheça o Lar da Criança Fermino Magnani, em Santa Cruz do Rio Pardo. Saiba como apoiar, propor parcerias e consultar eventos e documentos públicos.",
   robots: { index: false, follow: false },
-  other: {
-    "codex-preview": "development",
-  },
   icons: {
     icon: "/images/logo-lar.jpg",
     shortcut: "/images/logo-lar.jpg",

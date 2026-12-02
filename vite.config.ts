@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import vinext from "vinext";
 import { nitro } from "nitro/vite";
 import tailwindcss from "@tailwindcss/vite";
@@ -14,6 +16,14 @@ export default defineConfig({
     tailwindcss(),
     vinext(),
     sites(),
-    nitro(),
+    nitro({
+      preset: "cloudflare_module",
+      output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
+      hooks: {
+        compiled(nitro) {
+          writeFileSync(resolve(nitro.options.output.serverDir, "index.js"), 'export { default } from "./index.mjs";\n');
+        },
+      },
+    }),
   ],
 });
