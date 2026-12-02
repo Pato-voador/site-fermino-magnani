@@ -16,10 +16,80 @@
   margin-bottom: 8px;
 }
 
-.game-page-intro .text-link {
+.game-page-toolbar .text-link {
   flex-shrink: 0;
   min-height: 44px;
 }
+
+.game-page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.game-fullscreen-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground, #fff);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.game-fullscreen-button:hover { filter: brightness(.92); }
+.game-fullscreen-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+
+.game-page-frame.is-expanded,
+.game-page-frame:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100dvh;
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-rows: 48px minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+  background: #173b42;
+}
+.game-fullscreen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  color: #fff6df;
+  font-weight: 800;
+}
+.game-fullscreen-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #fff6df70;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.game-fullscreen-bar button:focus-visible { outline: 2px solid #f2c650; outline-offset: 2px; }
+.game-fullscreen-bar button:hover { background: #fff6df18; }
+.game-page-frame.is-expanded iframe { min-height: 0; }
+
 
 .game-page-frame {
   width: 100%;
@@ -43,6 +113,6 @@
 
 @media (max-width: 680px) {
   .game-page-intro { display: block; margin-bottom: 16px; }
-  .game-page-intro .text-link { margin-top: 8px; }
+  .game-page-toolbar { justify-content: space-between; gap: 16px; }
   .game-page-frame { border-radius: 14px; }
 }

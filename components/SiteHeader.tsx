@@ -39,19 +39,26 @@ export default function SiteHeader({ home = false, motionEnabled = true }: {
               if (!destination) return;
               event.preventDefault();
               menuDestination.current = null;
-              requestAnimationFrame(() => scrollToSection(destination, motionEnabled));
+              requestAnimationFrame(() => {
+                if (destination.startsWith("/")) window.location.assign(destination);
+                else scrollToSection(destination, motionEnabled);
+              });
             }}>
             <SheetClose asChild><button className="close-button" aria-label="Fechar menu"><X size={22} /></button></SheetClose>
             <SheetHeader><p className="eyebrow">Lar da Criança</p><SheetTitle>Conheça o Lar.</SheetTitle></SheetHeader>
             <nav aria-label="Navegação principal">
               {sections.map(([label, id], index) => <a key={id} href={home ? `#${id}` : `/#${id}`} onClick={event => {
-                if (home) {
-                  event.preventDefault();
-                  menuDestination.current = id;
-                }
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                menuDestination.current = home ? id : `/#${id}`;
                 setMenuOpen(false);
               }}><span className="menu-number">{String(index + 1).padStart(2, "0")}</span>{label}</a>)}
-              <a href="/jogo" aria-current={home ? undefined : "page"} onClick={() => setMenuOpen(false)}>
+              <a href="/jogo" aria-current={home ? undefined : "page"} onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                menuDestination.current = "/jogo";
+                setMenuOpen(false);
+              }}>
                 <span className="menu-number">09</span>Ir ao jogo
               </a>
             </nav>

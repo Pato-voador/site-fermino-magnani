@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
+import GameEmbed from "@/components/GameEmbed";
 import "./jogo.css";
 
 export const metadata: Metadata = {
@@ -17,11 +18,8 @@ export default function GamePage() {
           <h1>Vamos preparar o lanche?</h1>
           <p>Prepare refeições e cuide da fila em Hora do Lanche!</p>
         </div>
-        <a className="text-link" href="/">Voltar ao site</a>
       </div>
-      <div className="game-page-frame">
-        <iframe src="/jogos/hora-do-lanche/index.html" title="Jogo Hora do Lanche!" allowFullScreen />
-      </div>
+      <GameEmbed />
     </main>
   </>;
 }
