@@ -16,12 +16,21 @@ export default function InstitutionalVideo() {
   const [enhanced, setEnhanced] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(1);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      setPlaying(!video.paused && !video.ended);
+      setMuted(video.muted);
+      setVolume(video.volume);
+      setCurrentTime(video.currentTime);
+      setDuration(Number.isFinite(video.duration) ? video.duration : 0);
+    }
     setEnhanced(true);
     const syncFullscreen = () => setFullscreen(document.fullscreenElement === playerRef.current);
     document.addEventListener("fullscreenchange", syncFullscreen);
@@ -60,7 +69,8 @@ export default function InstitutionalVideo() {
   }
 
   const PlayIcon = playing ? Pause : Play;
-  const SoundIcon = muted ? VolumeX : Volume2;
+  const silent = muted || volume === 0;
+  const SoundIcon = silent ? VolumeX : Volume2;
   const FullscreenIcon = fullscreen ? Minimize : Maximize;
   const playbackLabel = playing ? "Pausar vídeo" : "Reproduzir vídeo";
 
@@ -79,7 +89,10 @@ export default function InstitutionalVideo() {
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
-          onVolumeChange={event => setMuted(event.currentTarget.muted)}
+          onVolumeChange={event => {
+            setMuted(event.currentTarget.muted);
+            setVolume(event.currentTarget.volume);
+          }}
           onTimeUpdate={event => setCurrentTime(event.currentTarget.currentTime)}
           onDurationChange={event => {
             const seconds = event.currentTarget.duration;
@@ -115,12 +128,33 @@ export default function InstitutionalVideo() {
               setCurrentTime(seconds);
             }}
           />
-          <button className="institutional-player-button institutional-player-sound" type="button" aria-label={muted ? "Ativar som" : "Silenciar vídeo"} title={muted ? "Ativar som" : "Silenciar vídeo"} onClick={() => {
-            const video = videoRef.current;
-            if (video) video.muted = !video.muted;
-          }}>
-            <SoundIcon size={20} aria-hidden="true" />
-          </button>
+          <div className="institutional-player-audio">
+            <button className="institutional-player-button" type="button" aria-label={silent ? "Ativar som" : "Silenciar vídeo"} title={silent ? "Ativar som" : "Silenciar vídeo"} onClick={() => {
+              const video = videoRef.current;
+              if (!video) return;
+              if (video.volume === 0) video.volume = 1;
+              video.muted = !silent;
+            }}>
+              <SoundIcon size={20} aria-hidden="true" />
+            </button>
+            <input
+              type="range"
+              className="institutional-player-progress institutional-player-volume"
+              aria-label="Volume do vídeo"
+              aria-valuetext={`${Math.round((muted ? 0 : volume) * 100)}%`}
+              style={{ "--video-progress": `${(muted ? 0 : volume) * 100}%` } as React.CSSProperties}
+              min={0}
+              max={1}
+              step={0.05}
+              value={muted ? 0 : volume}
+              onChange={event => {
+                const video = videoRef.current;
+                if (!video) return;
+                video.volume = event.currentTarget.valueAsNumber;
+                video.muted = false;
+              }}
+            />
+          </div>
           <button className="institutional-player-button" type="button" aria-label={fullscreen ? "Sair da tela cheia" : "Abrir vídeo em tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Abrir vídeo em tela cheia"} onClick={toggleFullscreen}>
             <FullscreenIcon size={19} aria-hidden="true" />
           </button>

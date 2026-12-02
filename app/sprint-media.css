@@ -69,6 +69,14 @@
   white-space: nowrap;
 }
 
+.institutional-player-audio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.institutional-player-audio .institutional-player-volume { width: 66px; }
+
 .institutional-player-progress {
   appearance: none;
   width: 100%;
@@ -115,10 +123,12 @@
     gap: 4px 10px;
   }
 
-  .institutional-player-progress {
+  .institutional-player-controls > .institutional-player-progress {
     grid-column: 1 / -1;
     grid-row: 1;
   }
+
+  .institutional-player-audio .institutional-player-volume { display: none; }
 }
 
 .lar-banner-campanha,
