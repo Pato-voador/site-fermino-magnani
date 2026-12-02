@@ -8,7 +8,7 @@ import { sites } from "./build/sites-vite-plugin";
 
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   server: isCodexSeatbeltSandbox
     ? { watch: { useFsEvents: false, usePolling: true } }
     : undefined,
@@ -17,7 +17,7 @@ export default defineConfig({
     vinext(),
     sites(),
     nitro({
-      preset: "cloudflare_module",
+      preset: command === "build" ? "cloudflare_module" : "node-server",
       output: { dir: "dist", serverDir: "dist/server", publicDir: "dist/client" },
       hooks: {
         compiled(nitro) {
@@ -26,4 +26,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));
